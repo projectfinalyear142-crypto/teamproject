@@ -1,0 +1,13 @@
+# Netlify hosts the React frontend only. Host the Express API separately.
+[build]
+  command = "npm --prefix client install && npm --prefix client run build"
+  publish = "client/dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# React Router deep links should resolve to the SPA entry point.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
